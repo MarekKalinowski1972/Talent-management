@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zarządzanie talentami</title>
+<meta name="claude:search" content="Gra dydaktyczna o ścieżce kariery i zarządzaniu talentami. Gracze wykonują zadania na stanowiskach trzech szczebli, rozwijają kompetencje szkoleniami, współpracują w zespołach i awansują; lider rundy rozdziela wsparcie przełożonego, działu szkoleń i fundusz. Dziesięć gotowych branż i edytor kart zadań i szkoleń. Ciepłe różowe tło, ciemnoturkusowe i bordowe akcenty, jak planszówka biznesowa.">
+
+<meta name="description" content="Gra Zarządzanie talentami – ścieżka kariery, kompetencje i szkolenia. Gra na jednym lub kilku urządzeniach, z 10 gotowymi branżami i własną branżą wypełnianą przez studentów.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff7f4,#2a201b);--ink:light-dark(#1a1817,#f6ece8);--mute:light-dark(#6b5f5a,#b9aaa3);--line:light-dark(#e8c4ba,#4a3a33);--teal:light-dark(#0d7680,#4fb5bd);--claret:light-dark(#990f3d,#e0567f);--ok:light-dark(#1d7a3a,#5fcf86);--warn:light-dark(#b35c00,#f0a24a);--teal-bg:light-dark(#d9eef0,#163235);--claret-bg:light-dark(#f7d6df,#3e1a26)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.1;margin:0 0 .4em}h1{font-size:clamp(32px,6vw,52px)}h2{font-size:24px}h3{font-size:18px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:8px;padding:10px 16px;min-height:44px;background:var(--teal);color:#fff;font-weight:600}
+button.sec{background:transparent;color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal)}
+button.danger{background:var(--claret)}button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:44px;font-size:16px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header.top{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--ink);color:var(--bg)}
+header.top b{font-size:18px;font-weight:800;flex:1}
+header.top button{background:transparent;color:var(--bg);box-shadow:inset 0 0 0 2px var(--bg);width:44px;padding:0;font-size:18px}
+main{max-width:1240px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.mute{color:var(--mute);font-size:14px}.err{color:var(--claret);font-weight:600}.okc{color:var(--ok)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;max-width:90vw;z-index:50;box-shadow:0 6px 24px #0005}
+.modal{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px;z-index:40}
+.modal>div{background:var(--card);border-radius:14px;max-width:760px;width:100%;max-height:88vh;overflow:auto;padding:20px}
+.chip{display:inline-block;padding:2px 8px;border-radius:99px;font-size:13px;font-weight:600;background:var(--teal-bg);color:var(--teal);margin:2px}
+.chip.bad{background:var(--claret-bg);color:var(--claret)}
+.q{width:28px;min-height:28px;height:28px;padding:0;border-radius:50%;font-size:14px;background:var(--line);color:var(--ink);vertical-align:middle;margin-left:6px}
+</style>
+<header class="top"><b>Zarządzanie talentami</b><button id="bInfo" title="Informacje o grze" aria-label="Informacje">I</button><button id="bHelp" title="Pomoc – zasady" aria-label="Pomoc">?</button></header>
+<main id="app"><p>Ładowanie gry…</p></main>
+<div id="modal"></div><div id="toast"></div>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;min-height:52vh}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero svg{width:100%;height:auto}
+.choice{display:grid;gap:12px}
+.ind-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.ind{text-align:left;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);padding:12px}
+.ind.sel{box-shadow:inset 0 0 0 3px var(--teal);background:var(--teal-bg)}
+.ind small{display:block;color:var(--mute);font-weight:400}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.tabs button.on{background:var(--ink);color:var(--bg);box-shadow:none}
+.code{font-size:44px;font-weight:800;letter-spacing:.12em;color:var(--claret)}
+table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.ed input,.ed select{min-height:38px;padding:4px 6px;width:100%}
+.ed .num{width:64px}
+.task-ed{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}
+.task-ed .f{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:6px 0}
+.task-ed label,.f label{font-size:13px;color:var(--mute);display:grid;gap:2px}
+.picker td{vertical-align:middle}
+.lv{display:inline-flex;gap:4px}.lv button{width:44px;padding:0;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.lv button.on{background:var(--teal);color:#fff;box-shadow:none}
+</style>
+
+<style>
+.boardbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+.stat{background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:30px;font-weight:800;line-height:1.1}.stat span{font-size:13px;opacity:.8}
+.stat.vp{background:var(--claret);color:#fff}
+.turn{padding:12px 16px;border-radius:12px;background:var(--teal);color:#fff;font-weight:600;margin-bottom:16px}
+.turn.wait{background:var(--line);color:var(--ink)}
+.pb .comps{display:grid;gap:6px}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.cells{display:flex;gap:3px}.cells i{width:22px;height:22px;border-radius:4px;border:2px solid var(--line);display:inline-block}
+.cells i.f{background:var(--teal);border-color:var(--teal)}.cells i.need{border-color:var(--claret)}
+.pips{display:flex;gap:4px;flex-wrap:wrap}.pips i{width:18px;height:18px;border-radius:4px;background:var(--claret);display:inline-block}.pips i.e{background:transparent;border:2px dashed var(--line)}
+.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.task{border:2px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.task.ok{border-color:var(--teal)}.task h4{margin:0;font-size:16px}
+.task .meta{font-size:13px;color:var(--mute)}.task .act{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap}
+.task button{padding:6px 10px;min-height:40px;font-size:14px}
+.mtx td,.mtx th{text-align:center;font-size:13px}.mtx td:first-child,.mtx th:first-child{text-align:left;font-size:14px}
+.mtx button{min-height:36px;padding:4px 8px;font-size:13px;background:var(--teal-bg);color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.mtx button:disabled{background:transparent;color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}
+.plist .p{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px;border-radius:8px;cursor:pointer}
+.plist .p.cur{background:var(--teal-bg)}.plist .p.view{box-shadow:inset 0 0 0 2px var(--teal)}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--line)}.dot.on{background:var(--teal)}
+.log{max-height:340px;overflow:auto;font-size:14px}.log p{margin:0 0 6px;padding-left:8px;border-left:3px solid var(--line)}
+.log p.l-promo{border-color:var(--ok);font-weight:600}.log p.l-round{border-color:var(--ink);font-weight:600}.log p.l-fail{border-color:var(--claret)}.log p.l-leader{border-color:var(--claret)}.log p.l-task{border-color:var(--teal)}
+.promo-list li{margin:2px 0}
+.track{display:flex;gap:4px;flex-wrap:wrap}.track button{width:52px;padding:2px;min-height:52px;font-size:13px;line-height:1.1;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.track button.on{background:var(--teal);color:#fff;box-shadow:none}.track small{display:block;font-size:11px}
+.rank li{font-size:20px;margin:6px 0}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="engine.js"></script>
+<script src="industries.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
