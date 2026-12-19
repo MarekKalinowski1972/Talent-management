@@ -3,7 +3,7 @@
 Gra dydaktyczna o ścieżce kariery, kompetencjach i szkoleniach (opracował Marek Kalinowski, części 1 i 2).
 Gracze wypełniają karty zadań i szkoleń (część 1) i grają w stworzonym przez siebie środowisku pracy (część 2).
 
-Na żywo: https://zarzadzanie-talentami.vercel.app
+Na żywo: https://zarzadzanie-talentami.vercel.app (wdrażane automatycznie z gałęzi `main`)
 
 ## Co jest w środku
 
